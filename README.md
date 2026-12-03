@@ -28,14 +28,14 @@ Alternatively, you can clone the repository and run it locally:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/donaldhester/ubuntu_setup.git
+   git clone https://github.com/drhester7/ubuntu_setup.git
    cd ubuntu_setup
    ```
 
 2. **Execute the setup:**
    ```bash
    chmod +x setup.sh
-   ./setup.sh
+   ./setup.sh          # or ./setup.sh --verbose (-v) for live command output
    ```
 
 3. **Finalize changes:**
@@ -51,7 +51,7 @@ Alternatively, you can clone the repository and run it locally:
 *   **Containers:** `podman`, `podman-compose`, `podman-docker` (Docker CLI alias)
 *   **Runtime:** `nvm` (Node Version Manager) with latest LTS Node.js
 *   **AI:** Antigravity CLI (`agy`)
-*   **Modern Utilities:** `jq`, `yq`, `bat`, `tldr`, `tree`, `htop`, `nano`, `watch`
+*   **Modern Utilities:** `jq`, `yq`, `bat`, `tldr`, `tree`, `htop`, `nano`, `watch`, `just`
 *   **Networking/Security:** `nmap`, `iftop`
 
 ### DevOps & IaC
@@ -77,21 +77,34 @@ Alternatively, you can clone the repository and run it locally:
 *   **Dock:** Positioned at the bottom, panel mode disabled, intellihide enabled, and icon size set to 32px.
 *   **Desktop Icons (DING):** Size set to small, new icons placed at top-left, and the Home folder is hidden.
 *   **Display:** Preferred Dark Mode, disabled fractional scaling experimental features, and screen blanks after 15 minutes of inactivity.
-*   **Power:** Automatically switched to the 'Performance' profile.
-*   **Aesthetics:** Sets the default background to the high-quality "Quokka Everywhere" theme.
+*   **Power:** Automatically switched to the `balanced` profile (when `powerprofilesctl` is available).
+*   **Aesthetics:** Sets the dark-mode desktop background to `/usr/share/backgrounds/ezspain-Ubuntu_Coffee_Mug_Dark.png` if present.
 
 ### System & Privacy
 *   **Privacy:** Disables `apport` and `whoopsie` services, and turns off GNOME technical problem reporting.
 *   **Cleanup:** Performs `apt upgrade`, `autoremove`, and `autoclean` to maintain a lean system.
 
-## Testing with Podman/Docker
+## Testing
 
-A `Dockerfile` is provided to test the setup in a clean Ubuntu 26.04 environment:
+### Unit Tests
+Run the mocked APT/VS Code repository unit tests:
+```bash
+./tests/test_vscode_apt.sh
+```
+
+### Containerized Testing (Podman/Docker)
+A `Dockerfile` is provided to test `setup.sh` in a clean Ubuntu 26.04 environment (GUI apps, GNOME settings, GRUB, and NVIDIA steps are automatically skipped when headless/containerized):
 
 ```bash
 podman build -t ubuntu-dev-env .
 podman run -it ubuntu-dev-env
 ```
+
+## Troubleshooting & Logs
+
+- **Logs & Verbose Output:** Every run writes a timestamped log to `/tmp/ubuntu_setup_YYYYMMDD_HHMMSS.log`. Pass `-v` or `--verbose` to stream command output to the terminal. On non-zero exit (other than `Ctrl+C`), the script automatically prints the full log.
+- **Final Summary Dashboard:** At completion, `setup.sh` categorizes every step into **Installed/Configured**, **Skipped (Installed)**, **Skipped (Incompatible)** (e.g., GUI/GRUB/NVIDIA in a container), or **Failed**.
+- **GNOME / D-Bus Warnings:** Running over SSH or without an active desktop session skips `gsettings` changes cleanly; re-run inside a local desktop terminal to apply GNOME preferences.
 
 ## License
 

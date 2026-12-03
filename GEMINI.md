@@ -16,7 +16,7 @@ This project provides a robust automation script (`setup.sh`) to transform a fre
 - **Cloud:** `gcloud`, `kubectl`, `aws`, `az`
 - **DevOps:** `tofu`, `ansible`, `sops`, `terraform-docs`
 - **Kubernetes Utilities:** `k9s`, `kubectx`, `kubens`
-- **Modern Utilities:** `jq`, `yq`, `bat`, `gh`, `htop`, `tldr`, `tree`, `nano`, `watch`, `iftop`, `nmap`
+- **Modern Utilities:** `jq`, `yq`, `bat`, `gh`, `htop`, `tldr`, `tree`, `nano`, `watch`, `just`, `iftop`, `nmap`
 - **Security:** `gitleaks`
 - **AI Tools:** Antigravity CLI (`agy`)
 
@@ -26,7 +26,7 @@ This project provides a robust automation script (`setup.sh`) to transform a fre
 
 ### System Configuration
 - **GNOME Polish:** Optimized dock position (bottom, intellihide), dark mode, desktop icon configuration (small, top-left, hide home folder), and balanced power profile.
-- **Aesthetics:** Sets "Quokka Everywhere" as the default dark mode background.
+- **Aesthetics:** Sets `ezspain-Ubuntu_Coffee_Mug_Dark.png` as the default dark mode background (when present).
 - **Display:** Disabled fractional scaling experimental features and sets 15-minute screen blank timeout.
 - **Shell:** Customized Bash prompt with Git branch state tracking and `$HOME/.local/bin` in PATH.
 - **Boot Optimization:** Sets GRUB to 1920x1080 resolution, enables high-resolution payload persistence, and eliminates boot delays (0s timeout).
