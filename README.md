@@ -106,6 +106,10 @@ podman run -it ubuntu-dev-env
 - **Final Summary Dashboard:** At completion, `setup.sh` categorizes every step into **Installed/Configured**, **Skipped (Installed)**, **Skipped (Incompatible)** (e.g., GUI/GRUB/NVIDIA in a container), or **Failed**.
 - **GNOME / D-Bus Warnings:** Running over SSH or without an active desktop session skips `gsettings` changes cleanly; re-run inside a local desktop terminal to apply GNOME preferences.
 
+## Documentation
+
+Additional reference notes are maintained at [`drhester7/obsidian-vault`](https://github.com/drhester7/obsidian-vault/tree/main/docs/ubuntu_setup).
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
