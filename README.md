@@ -108,7 +108,7 @@ podman run -it ubuntu-dev-env
 
 ## Documentation
 
-Additional reference notes are maintained at [`drhester7/obsidian-vault`](https://github.com/drhester7/obsidian-vault/tree/main/docs/ubuntu_setup).
+Additional reference notes are maintained at [`drhester7/knowledge-base`](https://github.com/drhester7/knowledge-base/tree/main/docs/ubuntu_setup).
 
 ## License
 
